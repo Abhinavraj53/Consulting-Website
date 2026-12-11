@@ -1,6 +1,7 @@
 "use client"
 
 import { Award, BadgeCheck, Handshake } from "lucide-react"
+import { siteDetails } from "@/lib/site"
 import { AnimatedCounter } from "./animated-counter"
 import { siteStats } from "./stats-data"
 
@@ -22,7 +23,7 @@ export function CtaBanner() {
           <h2 className="font-heading text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
             Have a business file that needs the right direction?
           </h2>
-          <a href="tel:+919211831649" className="ep-button mt-8 sm:mt-12 sm:h-16 sm:px-12 sm:text-base">
+          <a href={siteDetails.phoneHref} className="ep-button mt-8 sm:mt-12 sm:h-16 sm:px-12 sm:text-base">
             Request A Call Back
           </a>
         </div>

@@ -1,9 +1,9 @@
 export const siteDetails = {
   name: "Epeno Advisory Private Limited",
   shortName: "Epeno",
-  phoneDisplay: "+91 92118 31649",
-  phoneHref: "tel:+919211831649",
-  whatsappHref: "https://wa.me/919211831649",
+  phoneDisplay: "+91 98710 19422",
+  phoneHref: "tel:+919871019422",
+  whatsappHref: "https://wa.me/919871019422",
   email: "support@epeno.in",
   emailHref: "mailto:support@epeno.in",
   address:

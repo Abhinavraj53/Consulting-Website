@@ -1,6 +1,7 @@
 import "server-only"
 
 import { ObjectId, type Collection } from "mongodb"
+import { isLeadStatus, type LeadStatus } from "./lead-status"
 import { getDatabase } from "./mongodb"
 
 export type LeadSource = "contact-page" | "visitor-popup" | string
@@ -21,6 +22,7 @@ export type LeadDocument = {
   service: string
   message: string
   sources: string[]
+  status?: LeadStatus
   submissionCount: number
   submissions: LeadSubmission[]
   createdAt: Date
@@ -92,6 +94,7 @@ export async function saveLead(input: Record<string, unknown>) {
     {
       $setOnInsert: {
         normalizedPhone,
+        status: "new",
         createdAt: now,
       },
       $set: {
@@ -123,6 +126,28 @@ export async function saveLead(input: Record<string, unknown>) {
 export async function getAllLeads() {
   const collection: Collection<LeadDocument> = await getLeadCollection()
   return collection.find({}).sort({ updatedAt: -1 }).limit(5_000).toArray()
+}
+
+export async function updateLeadStatus(id: string, status: LeadStatus) {
+  if (!ObjectId.isValid(id)) {
+    throw new Error("Invalid lead ID")
+  }
+  if (!isLeadStatus(status)) {
+    throw new Error("Invalid lead status")
+  }
+
+  const collection = await getLeadCollection()
+  const result = await collection.updateOne(
+    { _id: new ObjectId(id) },
+    {
+      $set: {
+        status,
+        updatedAt: new Date(),
+      },
+    },
+  )
+
+  return result.matchedCount === 1
 }
 
 export async function deleteLead(id: string) {

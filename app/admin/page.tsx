@@ -8,6 +8,7 @@ import {
 import { SiteSettingsForm } from "@/components/admin/site-settings-form"
 import { Logo } from "@/components/consua/logo"
 import { isAdminAuthenticated } from "@/lib/admin-auth"
+import { isLeadStatus } from "@/lib/lead-status"
 import { getAllLeads } from "@/lib/leads"
 import { getSiteSettings } from "@/lib/site-settings"
 
@@ -33,6 +34,7 @@ export default async function AdminPage() {
     service: lead.service,
     message: lead.message,
     sources: lead.sources,
+    status: isLeadStatus(lead.status) ? lead.status : "new",
     submissionCount: lead.submissionCount,
     createdAt: lead.createdAt.toISOString(),
     updatedAt: lead.updatedAt.toISOString(),
